@@ -91,7 +91,7 @@ public class Polynomial {
 		for (int i = 0;i <= getDegree();i++) {
 			ans.setCoefficient(i, ans.getCoefficient(i) * a);
 		}
-		return null;
+		return ans;
 	}
 
 	/*
@@ -114,7 +114,7 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial getFirstDerivation() {
-		double[] derivative = new double[getDegree()-1];
+		double[] derivative = new double[getDegree()];
 		for (int i = getDegree();i > 0;i--) {
 			derivative[i-1] = getCoefficient(i) * i;
 		}
