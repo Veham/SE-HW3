@@ -75,7 +75,7 @@ public class Polynomial {
 	public Polynomial adds(Polynomial polynomial) {
 		int newSize = (this.getDegree() < polynomial.getDegree() ? polynomial.getDegree() : this.getDegree());
 		Polynomial ans = new Polynomial();
-		for (int i = newSize-1;i >= 0;i--) {
+		for (int i = newSize;i >= 0;i--) {
 			ans.setCoefficient(i, getCoefficient(i) + polynomial.getCoefficient(i));
 		}
 		return ans;
@@ -88,7 +88,7 @@ public class Polynomial {
 	 */
 	public Polynomial multiply(double a) {
 		Polynomial ans = new Polynomial(coefficients);
-		for (int i = 0;i < getDegree();i++) {
+		for (int i = 0;i <= getDegree();i++) {
 			ans.setCoefficient(i, ans.getCoefficient(i) * a);
 		}
 		return null;
@@ -99,7 +99,7 @@ public class Polynomial {
 	 */
 	public double computePolynomial(double x) {
 		double ans = 0.0, curr_pow = 1.0;
-		for (int i = 0;i < getDegree();i++) {
+		for (int i = 0;i <= getDegree();i++) {
 			ans += curr_pow * getCoefficient(i);
 			curr_pow *= x;
 		}

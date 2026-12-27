@@ -15,6 +15,9 @@ public class GameObjects {
 	// given type, in the same order. If there are no such objects, the new list is empty.
 	public static <T extends GameObject> List<T> findAll(List<? extends GameObject> objects, Class<T> type) {
 		List<T> list = new LinkedList<T>();
+		if (objects == null) {
+			return  list;
+		}
 		for (GameObject object : objects) {
 			if (type.isInstance(object)) {
 				list.add((T)object);
