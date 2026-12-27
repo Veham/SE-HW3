@@ -51,8 +51,7 @@ public class CollectionsExercise {
 				return 0;
 			}	
 		};
-		List<Integer> L = new ArrayList<>();
-		L = (ArrayList<Integer>)((ArrayList<Integer>)lst).clone();
+		List<Integer> L = new ArrayList<>(lst);
 		Collections.sort(L,WeirdComparator);
 		return L;
 	}

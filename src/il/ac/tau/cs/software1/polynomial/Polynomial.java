@@ -114,7 +114,7 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial getFirstDerivation() {
-		double[] derivative = new double[getDegree()];
+		double[] derivative = new double[getDegree()+1];
 		for (int i = getDegree();i > 0;i--) {
 			derivative[i-1] = getCoefficient(i) * i;
 		}
@@ -127,6 +127,6 @@ public class Polynomial {
 	 * is 0, and the value of the second derivative at x is not 0.
 	 */
 	public boolean isExtrema(double x) {
-		return getFirstDerivation().computePolynomial(x) == 0;
+		return getFirstDerivation().computePolynomial(x) == 0.0;
 	}
 }
