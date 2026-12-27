@@ -22,7 +22,7 @@ public class Polynomial {
 	 * @post: later changes to the given array do not change this polynomial
 	 */
 	public Polynomial(double[] coefficients) {
-		this.coefficients = coefficients;
+		this.coefficients = coefficients.clone();
 	}
 
 	/*
@@ -31,7 +31,7 @@ public class Polynomial {
 	 */
 	public int getDegree() {
 		int deg = coefficients.length - 1;
-		for (;deg >= 0;deg--) {
+		for (;deg > 0;deg--) {
 			if (coefficients[deg] != 0.0) {
 				break;
 			}
